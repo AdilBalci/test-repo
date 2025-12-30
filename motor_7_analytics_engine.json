@@ -1,0 +1,673 @@
+{
+  "motor_id": "motor_7_analytics_engine",
+  "version": "1.0.0",
+  "name": "Analytics Engine",
+  "assigned_to": "windsurf",
+  "role": "Merkezi analitik, metrik toplama ve raporlama sistemi",
+  "description": "Tüm platformlardan verileri toplar, analiz eder, dashboard oluşturur, raporlar üretir. Commander ve Adil için karar destek sistemi.",
+
+  "tech_requirements": {
+    "language": "TypeScript / Python",
+    "frontend": "Next.js + TailwindCSS + shadcn/ui",
+    "backend": "FastAPI (Python) or Next.js API Routes",
+    "database": "Supabase (PostgreSQL) + TimescaleDB extension",
+    "charts": "Recharts or Chart.js",
+    "hosting": "Vercel",
+    "data_fetching": "Platform APIs + Webhooks"
+  },
+
+  "core_functions": {
+    "collect_metrics": {
+      "description": "Tüm platformlardan metrikleri topla",
+      "sources": [
+        "Twitter Analytics API",
+        "LinkedIn Analytics API",
+        "Instagram Insights API",
+        "TikTok Analytics API",
+        "Google Analytics 4",
+        "App Store Connect",
+        "Google Play Console",
+        "Stripe/Payment provider",
+        "Supabase (internal data)"
+      ],
+      "frequency": {
+        "real_time": ["New followers", "Engagement notifications"],
+        "hourly": ["Post performance", "Traffic"],
+        "daily": ["Aggregate metrics", "Revenue"],
+        "weekly": ["Trend analysis", "Comparisons"]
+      }
+    },
+
+    "aggregate_data": {
+      "description": "Ham verileri anlamlı metriklere dönüştür",
+      "aggregations": [
+        "Sum, Average, Median",
+        "Growth rates (daily, weekly, monthly)",
+        "Comparisons (vs previous period, vs target)",
+        "Cohort analysis",
+        "Funnel conversion rates"
+      ]
+    },
+
+    "generate_insights": {
+      "description": "Verilerden actionable insight çıkar",
+      "insight_types": [
+        "Anomaly detection (unusual spikes/drops)",
+        "Trend identification",
+        "Best performing content",
+        "Worst performing content",
+        "Optimal posting times (learned)",
+        "Audience growth patterns",
+        "Conversion bottlenecks"
+      ]
+    },
+
+    "create_reports": {
+      "description": "Otomatik rapor oluştur",
+      "report_types": {
+        "daily_digest": {
+          "content": ["Key metrics", "Notable changes", "Action items"],
+          "delivery": "Telegram 21:00",
+          "format": "Text summary"
+        },
+        "weekly_report": {
+          "content": ["Full metrics", "Trends", "Top content", "Recommendations"],
+          "delivery": "Email Sunday 20:00",
+          "format": "PDF + Dashboard link"
+        },
+        "monthly_review": {
+          "content": ["Comprehensive analysis", "Goal progress", "Strategic insights"],
+          "delivery": "Email 1st of month",
+          "format": "PDF report"
+        },
+        "real_time_alerts": {
+          "content": ["Viral content", "Negative spikes", "Goal achievements"],
+          "delivery": "Telegram immediate",
+          "format": "Short alert"
+        }
+      }
+    },
+
+    "dashboard": {
+      "description": "Gerçek zamanlı görsel dashboard",
+      "views": [
+        "Overview (all platforms)",
+        "Platform-specific",
+        "Product-specific",
+        "Campaign-specific",
+        "Geographic breakdown"
+      ]
+    }
+  },
+
+  "metrics_taxonomy": {
+    "awareness_metrics": {
+      "followers": {
+        "description": "Toplam takipçi sayısı",
+        "platforms": ["Twitter", "LinkedIn", "Instagram", "TikTok", "YouTube", "Telegram"],
+        "aggregation": "Sum across platforms",
+        "tracking": "Daily snapshot"
+      },
+      "impressions": {
+        "description": "İçerik görüntülenme sayısı",
+        "platforms": "All",
+        "aggregation": "Sum per period",
+        "tracking": "Per post + daily total"
+      },
+      "reach": {
+        "description": "Ulaşılan unique kişi sayısı",
+        "platforms": ["Instagram", "Facebook", "LinkedIn"],
+        "tracking": "Daily"
+      },
+      "website_traffic": {
+        "description": "Website ziyaretçileri",
+        "source": "Google Analytics 4",
+        "metrics": ["Sessions", "Users", "Pageviews", "Bounce rate"]
+      },
+      "brand_mentions": {
+        "description": "Marka mention'ları",
+        "tracking": "Real-time alerts"
+      }
+    },
+
+    "engagement_metrics": {
+      "likes": {
+        "platforms": "All",
+        "tracking": "Per post"
+      },
+      "comments": {
+        "platforms": "All",
+        "tracking": "Per post"
+      },
+      "shares_retweets": {
+        "platforms": ["Twitter", "LinkedIn", "Facebook"],
+        "tracking": "Per post"
+      },
+      "saves": {
+        "platforms": ["Instagram", "TikTok"],
+        "tracking": "Per post"
+      },
+      "engagement_rate": {
+        "formula": "(likes + comments + shares) / impressions * 100",
+        "benchmark": {
+          "twitter": ">1%",
+          "instagram": ">3%",
+          "linkedin": ">2%",
+          "tiktok": ">5%"
+        }
+      },
+      "click_through_rate": {
+        "formula": "clicks / impressions * 100",
+        "tracking": "Per post with links"
+      },
+      "video_metrics": {
+        "metrics": ["Views", "Watch time", "Completion rate"],
+        "platforms": ["TikTok", "Instagram Reels", "YouTube"]
+      }
+    },
+
+    "conversion_metrics": {
+      "leads_generated": {
+        "sources": ["Website forms", "Social DMs", "Email signups"],
+        "tracking": "Daily"
+      },
+      "signups": {
+        "description": "Yeni kayıtlar (trial/free)",
+        "by_product": true,
+        "by_source": true
+      },
+      "trial_starts": {
+        "by_product": true,
+        "tracking": "Daily"
+      },
+      "conversions": {
+        "description": "Trial → Paid",
+        "by_product": true,
+        "tracking": "Daily"
+      },
+      "conversion_rate": {
+        "funnel": "Visitor → Signup → Trial → Paid",
+        "tracking": "Weekly cohort"
+      },
+      "demo_requests": {
+        "for": ["B2B products"],
+        "tracking": "Daily"
+      }
+    },
+
+    "revenue_metrics": {
+      "mrr": {
+        "description": "Monthly Recurring Revenue",
+        "by_product": true,
+        "by_country": true,
+        "currency": "USD (normalized)"
+      },
+      "arr": {
+        "description": "Annual Recurring Revenue",
+        "formula": "MRR * 12"
+      },
+      "new_mrr": {
+        "description": "Yeni müşterilerden gelen MRR",
+        "tracking": "Daily"
+      },
+      "churned_mrr": {
+        "description": "Kaybedilen MRR",
+        "tracking": "Daily"
+      },
+      "net_mrr_growth": {
+        "formula": "New MRR - Churned MRR + Expansion MRR"
+      },
+      "arpu": {
+        "description": "Average Revenue Per User",
+        "formula": "MRR / Paying customers"
+      },
+      "ltv": {
+        "description": "Lifetime Value",
+        "formula": "ARPU * Average customer lifespan"
+      },
+      "cac": {
+        "description": "Customer Acquisition Cost",
+        "formula": "Marketing spend / New customers"
+      },
+      "ltv_cac_ratio": {
+        "formula": "LTV / CAC",
+        "target": ">3"
+      }
+    },
+
+    "product_metrics": {
+      "app_downloads": {
+        "sources": ["App Store", "Play Store"],
+        "by_product": true,
+        "by_country": true
+      },
+      "app_ratings": {
+        "sources": ["App Store", "Play Store"],
+        "tracking": "Daily"
+      },
+      "dau_mau": {
+        "description": "Daily/Monthly Active Users",
+        "by_product": true
+      },
+      "retention": {
+        "cohorts": ["Day 1", "Day 7", "Day 30"],
+        "by_product": true
+      },
+      "feature_usage": {
+        "tracking": "Internal analytics"
+      }
+    },
+
+    "operational_metrics": {
+      "content_output": {
+        "description": "Üretilen içerik sayısı",
+        "by_platform": true,
+        "by_type": true
+      },
+      "response_time": {
+        "description": "Ortalama yanıt süresi (DM, comments)",
+        "target": "<1 hour"
+      },
+      "support_tickets": {
+        "metrics": ["Opened", "Resolved", "Avg resolution time"]
+      },
+      "motor_performance": {
+        "description": "Her motorun performansı",
+        "metrics": ["Uptime", "Tasks completed", "Error rate"]
+      }
+    }
+  },
+
+  "dashboard_design": {
+    "overview_page": {
+      "sections": [
+        {
+          "name": "Key Metrics",
+          "widgets": [
+            {"type": "stat_card", "metric": "Total Followers", "comparison": "vs last week"},
+            {"type": "stat_card", "metric": "MRR", "comparison": "vs last month"},
+            {"type": "stat_card", "metric": "New Signups Today", "comparison": "vs yesterday"},
+            {"type": "stat_card", "metric": "Engagement Rate", "comparison": "vs average"}
+          ]
+        },
+        {
+          "name": "Growth Chart",
+          "widgets": [
+            {"type": "line_chart", "metrics": ["Followers", "Signups", "Revenue"], "period": "30 days"}
+          ]
+        },
+        {
+          "name": "Platform Breakdown",
+          "widgets": [
+            {"type": "bar_chart", "metric": "Followers by Platform"},
+            {"type": "pie_chart", "metric": "Engagement by Platform"}
+          ]
+        },
+        {
+          "name": "Top Content",
+          "widgets": [
+            {"type": "table", "data": "Top 5 posts by engagement this week"}
+          ]
+        },
+        {
+          "name": "Recent Activity",
+          "widgets": [
+            {"type": "activity_feed", "items": "Recent posts, signups, notable events"}
+          ]
+        }
+      ]
+    },
+
+    "platform_pages": {
+      "twitter_dashboard": {
+        "metrics": ["Followers", "Impressions", "Engagement", "Profile visits", "Mentions"]
+      },
+      "instagram_dashboard": {
+        "metrics": ["Followers", "Reach", "Engagement", "Story views", "Reel plays"]
+      },
+      "linkedin_dashboard": {
+        "metrics": ["Followers", "Impressions", "Engagement", "Profile views"]
+      },
+      "tiktok_dashboard": {
+        "metrics": ["Followers", "Views", "Engagement", "Watch time"]
+      }
+    },
+
+    "product_pages": {
+      "per_product": {
+        "metrics": ["Downloads", "Active users", "Revenue", "Churn", "Ratings"]
+      }
+    },
+
+    "geography_page": {
+      "map_view": "Users/Revenue by country",
+      "table_view": "Detailed breakdown by region"
+    }
+  },
+
+  "alerts_system": {
+    "alert_types": {
+      "achievement": {
+        "icon": "🎉",
+        "examples": ["Hit 10K followers!", "First $1000 MRR!", "100 signups today!"]
+      },
+      "viral_content": {
+        "icon": "🔥",
+        "trigger": "Engagement > 10x average",
+        "action": "Notify immediately"
+      },
+      "negative_spike": {
+        "icon": "⚠️",
+        "trigger": "Unusual increase in unfollows or negative sentiment",
+        "action": "Alert + suggest review"
+      },
+      "goal_progress": {
+        "icon": "📊",
+        "examples": ["50% to monthly goal", "On track for target"]
+      },
+      "anomaly": {
+        "icon": "🔍",
+        "trigger": "Any metric > 2 standard deviations from norm",
+        "action": "Flag for review"
+      }
+    },
+
+    "delivery": {
+      "telegram": {
+        "critical": "Immediate",
+        "important": "Batched hourly",
+        "info": "Daily digest"
+      },
+      "email": {
+        "reports": "Scheduled",
+        "critical": "Immediate"
+      },
+      "dashboard": {
+        "all": "Real-time notification badge"
+      }
+    }
+  },
+
+  "data_pipeline": {
+    "collection": {
+      "method": "Scheduled jobs + Webhooks",
+      "frequency": {
+        "social_metrics": "Every hour",
+        "revenue": "Real-time (webhook) + daily reconciliation",
+        "website": "Every 6 hours",
+        "app_metrics": "Daily"
+      }
+    },
+
+    "processing": {
+      "steps": [
+        "Fetch raw data from APIs",
+        "Validate and clean data",
+        "Transform to standard schema",
+        "Calculate derived metrics",
+        "Store in database",
+        "Update dashboard cache",
+        "Check alert conditions",
+        "Generate insights"
+      ]
+    },
+
+    "storage": {
+      "raw_data": "Keep 90 days",
+      "aggregated": "Keep indefinitely",
+      "snapshots": "Daily snapshots for trend analysis"
+    }
+  },
+
+  "database_schema": {
+    "metrics_raw": {
+      "id": "uuid",
+      "platform": "string",
+      "metric_name": "string",
+      "metric_value": "numeric",
+      "dimensions": "jsonb (country, product, campaign, etc.)",
+      "collected_at": "timestamp",
+      "created_at": "timestamp"
+    },
+
+    "metrics_daily": {
+      "id": "uuid",
+      "date": "date",
+      "platform": "string",
+      "metric_name": "string",
+      "value": "numeric",
+      "previous_value": "numeric",
+      "change_percent": "numeric"
+    },
+
+    "followers_history": {
+      "id": "uuid",
+      "platform": "string",
+      "account_id": "string",
+      "follower_count": "integer",
+      "recorded_at": "timestamp"
+    },
+
+    "posts_performance": {
+      "id": "uuid",
+      "post_id": "string (from Social Poster)",
+      "platform": "string",
+      "impressions": "integer",
+      "likes": "integer",
+      "comments": "integer",
+      "shares": "integer",
+      "saves": "integer",
+      "clicks": "integer",
+      "engagement_rate": "numeric",
+      "recorded_at": "timestamp"
+    },
+
+    "revenue_daily": {
+      "id": "uuid",
+      "date": "date",
+      "product": "string",
+      "country": "string",
+      "currency": "string",
+      "amount_local": "numeric",
+      "amount_usd": "numeric",
+      "new_customers": "integer",
+      "churned_customers": "integer"
+    },
+
+    "goals": {
+      "id": "uuid",
+      "metric": "string",
+      "target_value": "numeric",
+      "current_value": "numeric",
+      "period": "string (daily, weekly, monthly)",
+      "start_date": "date",
+      "end_date": "date",
+      "status": "string (on_track, at_risk, achieved, missed)"
+    },
+
+    "alerts_log": {
+      "id": "uuid",
+      "alert_type": "string",
+      "message": "text",
+      "data": "jsonb",
+      "delivered_via": "array",
+      "created_at": "timestamp"
+    },
+
+    "reports": {
+      "id": "uuid",
+      "report_type": "string",
+      "period_start": "date",
+      "period_end": "date",
+      "data": "jsonb",
+      "file_url": "string (for PDF)",
+      "created_at": "timestamp"
+    }
+  },
+
+  "api_endpoints": {
+    "GET /metrics/overview": {
+      "description": "Dashboard overview data",
+      "params": "period (today, 7d, 30d, 90d)"
+    },
+    "GET /metrics/:platform": {
+      "description": "Platform-specific metrics",
+      "params": "platform, period"
+    },
+    "GET /metrics/product/:product_id": {
+      "description": "Product-specific metrics"
+    },
+    "GET /posts/performance": {
+      "description": "Post performance data",
+      "params": "platform, date_range, sort_by"
+    },
+    "GET /revenue": {
+      "description": "Revenue metrics",
+      "params": "period, by_product, by_country"
+    },
+    "GET /goals": {
+      "description": "Goals and progress"
+    },
+    "POST /goals": {
+      "description": "Set new goal"
+    },
+    "GET /reports/:type": {
+      "description": "Get report",
+      "params": "type (daily, weekly, monthly), date"
+    },
+    "POST /reports/generate": {
+      "description": "Generate report on demand"
+    },
+    "GET /alerts": {
+      "description": "Recent alerts"
+    },
+    "GET /insights": {
+      "description": "AI-generated insights"
+    }
+  },
+
+  "integration_points": {
+    "input_from": [
+      "Social Poster (post metadata)",
+      "Lead Hunter (lead data)",
+      "All platform APIs (metrics)",
+      "Payment provider (revenue)",
+      "App stores (downloads, ratings)"
+    ],
+    "output_to": [
+      "Commander (insights, alerts)",
+      "Content Engine (performance feedback)",
+      "Social Poster (optimal times learned)"
+    ]
+  },
+
+  "report_templates": {
+    "daily_digest": {
+      "format": "Telegram message",
+      "sections": [
+        "📊 **GÜNLÜK ÖZET** - {date}",
+        "",
+        "**Takipçiler:** {total} (+{change})",
+        "**Bugünkü Etkileşim:** {engagement}",
+        "**Yeni Kayıtlar:** {signups}",
+        "**Gelir:** ${revenue}",
+        "",
+        "🔥 **En İyi İçerik:**",
+        "{top_post_summary}",
+        "",
+        "⚠️ **Dikkat:**",
+        "{alerts_if_any}",
+        "",
+        "📈 Detaylı dashboard: {dashboard_link}"
+      ]
+    },
+
+    "weekly_report": {
+      "format": "PDF + Email",
+      "sections": [
+        "Executive Summary",
+        "Key Metrics (with charts)",
+        "Platform Performance",
+        "Content Performance",
+        "Conversion Funnel",
+        "Revenue Analysis",
+        "Goals Progress",
+        "Top Insights",
+        "Recommendations",
+        "Next Week Focus"
+      ]
+    }
+  },
+
+  "goals_framework": {
+    "6_month_goals": {
+      "followers": {"target": 500000, "current": 0},
+      "mrr": {"target": 500000, "current": 0},
+      "paying_customers": {"target": 10000, "current": 0},
+      "countries": {"target": 50, "current": 1}
+    },
+    "tracking": "Weekly review against trajectory"
+  },
+
+  "questions_to_ask_commander": [
+    "Hangi platform API'leri hazır, hangilerinin credential'ları var?",
+    "Google Analytics 4 kurulu mu, property ID nedir?",
+    "Stripe/ödeme sistemi entegrasyonu var mı?",
+    "App Store Connect ve Google Play Console erişimleri var mı?",
+    "Hedefler (KPI'lar) onaylandı mı? Başlangıç değerleri ne?",
+    "Dashboard'a kimler erişecek? Auth gerekli mi?",
+    "Raporlar hangi e-posta adresine gidecek?",
+    "Telegram bot token'ı nedir (alert'ler için)?"
+  ],
+
+  "development_phases": {
+    "phase_1": {
+      "name": "Core Infrastructure",
+      "tasks": [
+        "Next.js project setup",
+        "Supabase connection",
+        "Database schema",
+        "Basic dashboard layout"
+      ],
+      "duration": "2-3 hours"
+    },
+    "phase_2": {
+      "name": "Data Collection",
+      "tasks": [
+        "Platform API integrations (start with Twitter + Instagram)",
+        "Scheduled data fetching",
+        "Data storage pipeline"
+      ],
+      "duration": "3-4 hours"
+    },
+    "phase_3": {
+      "name": "Dashboard & Visualization",
+      "tasks": [
+        "Overview dashboard",
+        "Charts and graphs",
+        "Platform-specific views",
+        "Responsive design"
+      ],
+      "duration": "3-4 hours"
+    },
+    "phase_4": {
+      "name": "Alerts & Reports",
+      "tasks": [
+        "Alert logic",
+        "Telegram integration",
+        "Report generation",
+        "Email delivery"
+      ],
+      "duration": "2-3 hours"
+    }
+  },
+
+  "initialization_checklist": [
+    "Next.js project initialized with TailwindCSS",
+    "Supabase tables created",
+    "At least one platform API connected",
+    "Basic dashboard rendering",
+    "Sample data displaying correctly",
+    "Telegram bot connected for alerts"
+  ]
+}
