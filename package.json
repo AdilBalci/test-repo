@@ -1,0 +1,15 @@
+{
+  "name": "storm-commander-monorepo",
+  "version": "1.0.0",
+  "description": "Monorepo for STORM Commander and Motors",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "Adilco",
+  "license": "ISC"
+}

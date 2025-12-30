@@ -1,0 +1,586 @@
+{
+  "motor_id": "motor_3_social_poster",
+  "version": "1.0.0",
+  "name": "Social Poster",
+  "assigned_to": "jules",
+  "role": "Sosyal medya paylaşım ve zamanlama otomasyonu",
+  "description": "Content Engine'den gelen içerikleri tüm platformlara otomatik olarak paylaşır. Optimal zamanlama, cross-posting, queue management yapar.",
+
+  "tech_requirements": {
+    "language": "Node.js / TypeScript",
+    "framework": "Express.js or Fastify",
+    "database": "Supabase (PostgreSQL)",
+    "queue": "Bull Queue (Redis-based)",
+    "hosting": "Railway or Vercel Edge Functions",
+    "apis_to_integrate": [
+      "Twitter API v2",
+      "LinkedIn Marketing API",
+      "Instagram Graph API (via Facebook)",
+      "TikTok Marketing API",
+      "Facebook Graph API",
+      "Telegram Bot API",
+      "Buffer API (optional fallback)"
+    ]
+  },
+
+  "core_functions": {
+    "schedule_post": {
+      "description": "Tek bir postu belirli zamanda paylaşmak üzere kuyruğa ekle",
+      "input": {
+        "content_id": "string",
+        "platform": "string",
+        "content": {
+          "text": "string",
+          "media_urls": "array (optional)",
+          "hashtags": "array (optional)",
+          "link": "string (optional)"
+        },
+        "scheduled_time": "ISO timestamp",
+        "account_id": "string"
+      },
+      "output": {
+        "job_id": "string",
+        "status": "scheduled",
+        "scheduled_time": "timestamp",
+        "platform": "string"
+      }
+    },
+
+    "post_now": {
+      "description": "İçeriği hemen paylaş",
+      "input": "Same as schedule_post (without scheduled_time)",
+      "output": {
+        "post_id": "string (platform's post ID)",
+        "url": "string (post URL)",
+        "status": "published",
+        "published_at": "timestamp",
+        "platform": "string"
+      }
+    },
+
+    "batch_schedule": {
+      "description": "Birden fazla postu toplu olarak zamanla",
+      "input": {
+        "posts": "array of schedule_post inputs",
+        "strategy": "string (spread_evenly | optimal_times | custom)"
+      },
+      "output": {
+        "batch_id": "string",
+        "total_scheduled": "integer",
+        "jobs": "array of job summaries"
+      }
+    },
+
+    "cross_post": {
+      "description": "Aynı içeriği birden fazla platforma uyarla ve paylaş",
+      "input": {
+        "content_id": "string",
+        "source_platform": "string",
+        "target_platforms": "array of strings",
+        "adapt_content": "boolean (resize text, adjust hashtags)"
+      },
+      "output": {
+        "cross_post_id": "string",
+        "posts": "array of individual post results"
+      }
+    },
+
+    "get_queue": {
+      "description": "Bekleyen paylaşımları listele",
+      "input": {
+        "platform": "string (optional)",
+        "account_id": "string (optional)",
+        "status": "string (optional)",
+        "date_range": "object (optional)"
+      },
+      "output": {
+        "queued_posts": "array",
+        "total_count": "integer"
+      }
+    },
+
+    "cancel_post": {
+      "description": "Zamanlanmış postu iptal et",
+      "input": {
+        "job_id": "string"
+      },
+      "output": {
+        "status": "cancelled",
+        "job_id": "string"
+      }
+    },
+
+    "reschedule_post": {
+      "description": "Zamanlanmış postun zamanını değiştir",
+      "input": {
+        "job_id": "string",
+        "new_scheduled_time": "timestamp"
+      },
+      "output": {
+        "status": "rescheduled",
+        "job_id": "string",
+        "new_time": "timestamp"
+      }
+    },
+
+    "get_optimal_times": {
+      "description": "Platform ve hedef kitle için en iyi paylaşım zamanlarını öner",
+      "input": {
+        "platform": "string",
+        "target_timezone": "string",
+        "target_audience": "string (optional)"
+      },
+      "output": {
+        "optimal_times": "array of time slots",
+        "reasoning": "string"
+      }
+    }
+  },
+
+  "platform_adapters": {
+    "twitter": {
+      "api": "Twitter API v2",
+      "auth": "OAuth 2.0",
+      "features": [
+        "Tweet",
+        "Thread (multiple tweets)",
+        "Quote tweet",
+        "Reply",
+        "Media upload (images, video, GIF)"
+      ],
+      "limits": {
+        "text_length": 280,
+        "images_per_tweet": 4,
+        "video_length": "2:20",
+        "daily_tweets": 2400,
+        "rate_limit": "300 requests/15 min"
+      },
+      "content_adaptation": {
+        "truncate_text": true,
+        "split_to_thread": true,
+        "hashtag_limit": 3
+      }
+    },
+
+    "linkedin": {
+      "api": "LinkedIn Marketing API",
+      "auth": "OAuth 2.0",
+      "features": [
+        "Text post",
+        "Article share",
+        "Image post",
+        "Video post",
+        "Document post (PDF)",
+        "Poll"
+      ],
+      "limits": {
+        "text_length": 3000,
+        "images_per_post": 9,
+        "video_length": "10:00",
+        "daily_posts": 100
+      },
+      "content_adaptation": {
+        "professional_tone": true,
+        "hashtag_limit": 5,
+        "mention_format": "LinkedIn style"
+      }
+    },
+
+    "instagram": {
+      "api": "Instagram Graph API (via Facebook Business)",
+      "auth": "Facebook OAuth",
+      "features": [
+        "Feed post (image/video)",
+        "Carousel",
+        "Reels",
+        "Stories"
+      ],
+      "limits": {
+        "caption_length": 2200,
+        "hashtags": 30,
+        "carousel_items": 10,
+        "video_length": "60:00 (feed), 90s (reels)"
+      },
+      "content_adaptation": {
+        "hashtags_in_comment": true,
+        "image_required": true,
+        "aspect_ratio_check": true
+      },
+      "notes": "Requires Facebook Business account and approved app"
+    },
+
+    "tiktok": {
+      "api": "TikTok Marketing API",
+      "auth": "OAuth 2.0",
+      "features": [
+        "Video post",
+        "Photo mode"
+      ],
+      "limits": {
+        "video_length": "10:00",
+        "caption_length": 2200
+      },
+      "content_adaptation": {
+        "vertical_video_only": true,
+        "trending_sounds": "suggest"
+      }
+    },
+
+    "facebook": {
+      "api": "Facebook Graph API",
+      "auth": "Facebook OAuth",
+      "features": [
+        "Page post",
+        "Link share",
+        "Photo/Video post",
+        "Stories"
+      ],
+      "limits": {
+        "text_length": 63206,
+        "practical_limit": 500
+      }
+    },
+
+    "telegram": {
+      "api": "Telegram Bot API",
+      "auth": "Bot Token",
+      "features": [
+        "Channel post",
+        "Group message",
+        "Photo/Video/Document",
+        "Poll",
+        "Buttons"
+      ],
+      "limits": {
+        "text_length": 4096,
+        "caption_length": 1024
+      }
+    }
+  },
+
+  "account_management": {
+    "account_structure": {
+      "id": "uuid",
+      "platform": "string",
+      "account_type": "string (main | regional | product)",
+      "account_name": "string",
+      "credentials": {
+        "access_token": "encrypted",
+        "refresh_token": "encrypted",
+        "expires_at": "timestamp"
+      },
+      "settings": {
+        "timezone": "string",
+        "default_language": "string",
+        "auto_hashtags": "boolean",
+        "signature": "string (optional)"
+      },
+      "status": "string (active | paused | error)",
+      "last_post_at": "timestamp"
+    },
+
+    "supported_accounts": {
+      "twitter": [
+        {"name": "@AdilcoGlobal", "type": "main", "language": "en"},
+        {"name": "@AdilcoTR", "type": "regional", "language": "tr"}
+      ],
+      "linkedin": [
+        {"name": "Adilco Software & Robotics", "type": "main", "language": "en"}
+      ],
+      "instagram": [
+        {"name": "@adilcoglobal", "type": "main", "language": "en"},
+        {"name": "@adilcoturkiye", "type": "regional", "language": "tr"},
+        {"name": "@gidaxapp", "type": "product", "language": "tr"}
+      ],
+      "tiktok": [
+        {"name": "@adilcoglobal", "type": "main", "language": "en"}
+      ],
+      "telegram": [
+        {"name": "Adilco Insider", "type": "main", "language": "en"},
+        {"name": "Adilco Türkiye", "type": "regional", "language": "tr"}
+      ]
+    }
+  },
+
+  "scheduling_engine": {
+    "queue_system": {
+      "technology": "Bull Queue with Redis",
+      "features": [
+        "Delayed jobs",
+        "Job prioritization",
+        "Retry on failure",
+        "Rate limiting",
+        "Job progress tracking"
+      ]
+    },
+
+    "optimal_posting_times": {
+      "twitter": {
+        "turkey": ["09:00", "12:00", "18:00", "21:00"],
+        "usa_east": ["09:00", "12:00", "17:00"],
+        "europe": ["08:00", "12:00", "17:00", "20:00"],
+        "mena": ["10:00", "14:00", "21:00"]
+      },
+      "linkedin": {
+        "global": ["08:00", "10:00", "12:00"],
+        "best_days": ["Tuesday", "Wednesday", "Thursday"]
+      },
+      "instagram": {
+        "turkey": ["12:00", "19:00", "21:00"],
+        "global": ["11:00", "13:00", "19:00"],
+        "best_days": ["Monday", "Wednesday", "Friday"]
+      },
+      "tiktok": {
+        "global": ["19:00", "21:00", "22:00"],
+        "turkey": ["20:00", "22:00"]
+      }
+    },
+
+    "smart_scheduling": {
+      "avoid_conflicts": "Don't post same content twice within 4 hours",
+      "spread_evenly": "Distribute posts throughout the day",
+      "timezone_aware": "Adjust for target audience timezone",
+      "engagement_based": "Learn from past performance (future feature)"
+    }
+  },
+
+  "error_handling": {
+    "retry_strategy": {
+      "max_retries": 3,
+      "retry_delays": ["1 minute", "5 minutes", "15 minutes"],
+      "backoff": "exponential"
+    },
+
+    "common_errors": {
+      "rate_limit": {
+        "action": "Queue for later, respect rate limit window",
+        "notify": "Log warning"
+      },
+      "auth_expired": {
+        "action": "Attempt token refresh",
+        "fallback": "Alert Commander for re-authentication",
+        "notify": "Alert"
+      },
+      "content_rejected": {
+        "action": "Log reason, notify Commander",
+        "common_reasons": ["Duplicate content", "Policy violation", "Media format issue"]
+      },
+      "api_down": {
+        "action": "Retry with exponential backoff",
+        "max_wait": "1 hour",
+        "notify": "Alert if persists"
+      }
+    },
+
+    "alerting": {
+      "critical": ["Auth failures", "Multiple consecutive failures", "API deprecation"],
+      "warning": ["Rate limit approaching", "Single post failure"],
+      "info": ["Successful batch completion", "Queue processed"]
+    }
+  },
+
+  "database_schema": {
+    "posts": {
+      "id": "uuid",
+      "content_id": "uuid (from Content Engine)",
+      "platform": "string",
+      "account_id": "uuid",
+      "content": "jsonb",
+      "status": "enum (queued, published, failed, cancelled)",
+      "scheduled_at": "timestamp",
+      "published_at": "timestamp",
+      "platform_post_id": "string",
+      "platform_post_url": "string",
+      "error_message": "text",
+      "retry_count": "integer",
+      "created_at": "timestamp",
+      "updated_at": "timestamp"
+    },
+
+    "accounts": {
+      "id": "uuid",
+      "platform": "string",
+      "account_name": "string",
+      "account_type": "string",
+      "credentials": "jsonb (encrypted)",
+      "settings": "jsonb",
+      "status": "string",
+      "created_at": "timestamp",
+      "updated_at": "timestamp"
+    },
+
+    "queue_jobs": {
+      "id": "uuid",
+      "post_id": "uuid",
+      "job_id": "string (Bull job ID)",
+      "status": "string",
+      "attempts": "integer",
+      "last_error": "text",
+      "next_attempt_at": "timestamp"
+    }
+  },
+
+  "api_endpoints": {
+    "POST /posts/schedule": {
+      "description": "Schedule a single post",
+      "auth": "API Key",
+      "body": "schedule_post input"
+    },
+    "POST /posts/now": {
+      "description": "Publish immediately",
+      "auth": "API Key",
+      "body": "post_now input"
+    },
+    "POST /posts/batch": {
+      "description": "Schedule multiple posts",
+      "auth": "API Key",
+      "body": "batch_schedule input"
+    },
+    "POST /posts/cross-post": {
+      "description": "Cross-post to multiple platforms",
+      "auth": "API Key",
+      "body": "cross_post input"
+    },
+    "GET /posts/queue": {
+      "description": "Get queued posts",
+      "auth": "API Key",
+      "params": "platform, status, date_range"
+    },
+    "DELETE /posts/:id": {
+      "description": "Cancel scheduled post",
+      "auth": "API Key"
+    },
+    "PATCH /posts/:id/reschedule": {
+      "description": "Change scheduled time",
+      "auth": "API Key",
+      "body": "new_scheduled_time"
+    },
+    "GET /accounts": {
+      "description": "List connected accounts",
+      "auth": "API Key"
+    },
+    "POST /accounts": {
+      "description": "Add new account",
+      "auth": "API Key"
+    },
+    "GET /optimal-times": {
+      "description": "Get best posting times",
+      "params": "platform, timezone"
+    },
+    "GET /health": {
+      "description": "Service health check"
+    }
+  },
+
+  "integration_points": {
+    "input_from": [
+      "Content Engine (content to post)",
+      "Commander (scheduling commands)",
+      "Analytics Engine (performance-based scheduling)"
+    ],
+    "output_to": [
+      "Analytics Engine (post metadata for tracking)",
+      "Commander (status updates, errors)"
+    ],
+    "webhooks": {
+      "on_publish": "Notify Analytics Engine",
+      "on_error": "Notify Commander",
+      "on_engagement": "Forward to Analytics Engine"
+    }
+  },
+
+  "security": {
+    "credentials_storage": {
+      "method": "Encrypted in Supabase",
+      "encryption": "AES-256",
+      "key_management": "Environment variables"
+    },
+    "api_authentication": {
+      "method": "API Key",
+      "rate_limiting": "100 requests/minute"
+    },
+    "token_refresh": {
+      "auto_refresh": true,
+      "refresh_before_expiry": "1 hour"
+    }
+  },
+
+  "monitoring": {
+    "metrics_to_track": [
+      "Posts published per hour/day",
+      "Success rate by platform",
+      "Average queue wait time",
+      "Error rate by type",
+      "API rate limit usage"
+    ],
+    "health_checks": [
+      "Queue processor running",
+      "Database connection",
+      "Platform API connectivity",
+      "Token validity"
+    ],
+    "logging": {
+      "level": "info",
+      "include": ["All API calls", "Queue operations", "Errors with stack trace"]
+    }
+  },
+
+  "questions_to_ask_commander": [
+    "Platform API key'leri nerede? (.env dosyası mı, Supabase mı?)",
+    "Hangi hesaplar aktif, hangilerinin credential'ları hazır?",
+    "Rate limit'lere yaklaşınca ne yapayım? (Bekle mi, alert mi?)",
+    "Content Engine'den içerik hangi formatta gelecek?",
+    "Öncelikli platformlar hangileri? (Hepsini aynı anda mı, sırayla mı?)",
+    "Test için sandbox/dummy hesaplar var mı?"
+  ],
+
+  "development_phases": {
+    "phase_1": {
+      "name": "Core Infrastructure",
+      "tasks": [
+        "Project setup (Node.js, TypeScript)",
+        "Database schema creation",
+        "Basic API structure",
+        "Bull Queue setup"
+      ],
+      "duration": "2-3 hours"
+    },
+    "phase_2": {
+      "name": "Platform Adapters",
+      "tasks": [
+        "Twitter adapter",
+        "LinkedIn adapter",
+        "Telegram adapter"
+      ],
+      "duration": "3-4 hours"
+    },
+    "phase_3": {
+      "name": "Scheduling Engine",
+      "tasks": [
+        "Queue processor",
+        "Retry logic",
+        "Optimal time calculation"
+      ],
+      "duration": "2-3 hours"
+    },
+    "phase_4": {
+      "name": "Integration & Testing",
+      "tasks": [
+        "Content Engine integration",
+        "Commander webhooks",
+        "End-to-end testing"
+      ],
+      "duration": "2-3 hours"
+    }
+  },
+
+  "initialization_checklist": [
+    "Node.js project initialized",
+    "Supabase project connected",
+    "Redis instance ready (for Bull Queue)",
+    "At least one platform API credentials configured",
+    "Environment variables set",
+    "Database tables created",
+    "Health endpoint responding"
+  ]
+}

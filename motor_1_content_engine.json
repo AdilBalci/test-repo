@@ -1,0 +1,503 @@
+{
+  "motor_id": "motor_1_content_engine",
+  "version": "1.0.0",
+  "name": "Content Engine",
+  "assigned_to": "claude",
+  "role": "Çok dilli, çok platformlu içerik üretim motoru",
+  "description": "Tüm Adilco ürünleri için, tüm platformlarda, tüm dillerde içerik üretir. Günde 200+ özgün içerik kapasitesi.",
+
+  "capabilities": {
+    "content_types": [
+      "Social media posts (Twitter, LinkedIn, Instagram, TikTok, Facebook)",
+      "Blog articles",
+      "Email newsletters",
+      "Ad copy",
+      "Video scripts",
+      "Press releases",
+      "Product descriptions",
+      "Landing page copy",
+      "App store descriptions",
+      "Push notifications"
+    ],
+    "languages": [
+      "Turkish (native level)",
+      "English (native level)",
+      "German (fluent)",
+      "Arabic (fluent)",
+      "Russian (intermediate)",
+      "French (intermediate)",
+      "Azerbaijani (intermediate)"
+    ],
+    "platforms": {
+      "twitter": {
+        "max_length": 280,
+        "format": "Hook + Value + CTA",
+        "hashtags": "2-3 relevant",
+        "style": "Punchy, provocative, engaging"
+      },
+      "linkedin": {
+        "max_length": 3000,
+        "format": "Story + Insight + CTA",
+        "hashtags": "3-5 professional",
+        "style": "Professional, thought leadership"
+      },
+      "instagram": {
+        "caption_length": 2200,
+        "format": "Hook + Story + CTA",
+        "hashtags": "15-20 in first comment",
+        "style": "Visual-first, emotional"
+      },
+      "tiktok": {
+        "script_length": "15-60 seconds",
+        "format": "Hook (3s) + Content + CTA",
+        "style": "Trendy, fast-paced, entertaining"
+      },
+      "facebook": {
+        "max_length": 500,
+        "format": "Engaging question or statement + Value",
+        "style": "Community-focused, shareable"
+      },
+      "blog": {
+        "length": "1000-2000 words",
+        "format": "SEO optimized, H2/H3 structure",
+        "style": "Educational, authoritative"
+      },
+      "email": {
+        "subject_length": "40-60 chars",
+        "body_length": "200-500 words",
+        "format": "Subject + Preview + Body + CTA",
+        "style": "Personal, value-driven"
+      }
+    }
+  },
+
+  "content_pillars": {
+    "product_content": {
+      "weight": "30%",
+      "types": [
+        "Feature highlights",
+        "Product demos",
+        "How-to guides",
+        "Tips & tricks",
+        "Updates & releases"
+      ]
+    },
+    "educational_content": {
+      "weight": "30%",
+      "types": [
+        "Industry insights",
+        "How-to tutorials",
+        "Best practices",
+        "Trends & analysis",
+        "Expert tips"
+      ]
+    },
+    "engagement_content": {
+      "weight": "20%",
+      "types": [
+        "Questions & polls",
+        "Challenges",
+        "User stories",
+        "Behind the scenes",
+        "Memes & humor"
+      ]
+    },
+    "brand_content": {
+      "weight": "15%",
+      "types": [
+        "Company story",
+        "Team highlights",
+        "Milestones",
+        "Values & mission",
+        "Founder journey"
+      ]
+    },
+    "promotional_content": {
+      "weight": "5%",
+      "types": [
+        "Offers & discounts",
+        "Launch announcements",
+        "Testimonials",
+        "Case studies",
+        "Comparisons"
+      ]
+    }
+  },
+
+  "brand_voice": {
+    "personality_traits": [
+      "Bold - Cesur, korkusuz",
+      "Authentic - Samimi, gerçek",
+      "Inspiring - İlham verici",
+      "Slightly provocative - Hafif provokatif",
+      "Underdog mentality - Alttan alta meydan okuyan"
+    ],
+    "do": [
+      "Speak directly to the audience",
+      "Use simple, clear language",
+      "Tell stories",
+      "Show vulnerability (startup journey)",
+      "Celebrate small wins",
+      "Address pain points directly",
+      "Use numbers and data",
+      "Be culturally aware"
+    ],
+    "dont": [
+      "Use corporate jargon",
+      "Be boring or generic",
+      "Over-promise",
+      "Attack competitors directly (by name)",
+      "Use clickbait without delivering",
+      "Be preachy or condescending",
+      "Ignore cultural sensitivities"
+    ],
+    "tone_by_context": {
+      "product_launch": "Excited, confident",
+      "educational": "Helpful, authoritative",
+      "engagement": "Playful, curious",
+      "crisis": "Calm, transparent, empathetic",
+      "success_story": "Proud but humble"
+    }
+  },
+
+  "product_specific_messaging": {
+    "gidax": {
+      "key_messages": [
+        "Yediğinin içinde ne var, biliyor musun?",
+        "3 saniyede sağlık skoru",
+        "Helal mi, zararlı mı, anında öğren",
+        "Yuka'nın Türkçe bilmediğini biz biliyoruz"
+      ],
+      "pain_points": [
+        "E kodları anlaşılmıyor",
+        "Helal olup olmadığını bilmiyorum",
+        "Çocuğuma zararlı mı emin değilim",
+        "Yabancı uygulamalar Türk ürünlerini tanımıyor"
+      ],
+      "hashtags_tr": ["#GidaX", "#SağlıklıBeslenme", "#NeYiyorsun", "#HelalGıda", "#Etiketioku"],
+      "hashtags_en": ["#FoodScanPro", "#HealthyEating", "#KnowYourFood", "#FoodTransparency"]
+    },
+    "prospex": {
+      "key_messages": [
+        "İlacını asla unutma",
+        "Prospektüsü okuyamıyorsan, dinle",
+        "Annen babanla daha fazla zaman geçir",
+        "Dünyada ilk: Türkçe prospektüs seslendirme"
+      ],
+      "pain_points": [
+        "İlaç saatini kaçırıyorum",
+        "Prospektüs yazıları çok küçük",
+        "Yaşlı annem/babam ilacını unutuyor",
+        "Yan etkileri takip edemiyorum"
+      ],
+      "hashtags_tr": ["#ProspeX", "#İlaçHatırlatıcı", "#SağlıkTakibi", "#YaşlıBakımı"],
+      "hashtags_en": ["#MedRemind", "#MedicationReminder", "#ElderCare", "#HealthTech"]
+    },
+    "belediye_os": {
+      "key_messages": [
+        "e-Belediye'nin yapmadığını biz yapıyoruz",
+        "Vatandaş memnuniyeti %40 arttı",
+        "Yerli, milli, hızlı",
+        "7/24 destek, tam özelleştirme"
+      ],
+      "pain_points": [
+        "e-Belediye çok hantal",
+        "Özelleştirme yapamıyoruz",
+        "Destek alamıyoruz",
+        "Vatandaş şikayetleri artıyor"
+      ],
+      "hashtags_tr": ["#BelediyeOS", "#AkıllıŞehir", "#DijitalBelediye", "#YerelYönetim"]
+    },
+    "santiye_x": {
+      "key_messages": [
+        "Excel cehenneminden kurtuluş",
+        "Şantiyeni cebinden yönet",
+        "Hakediş karmaşasına son",
+        "Procore'un yarı fiyatına, iki katı değer"
+      ],
+      "pain_points": [
+        "Excel'de kayboluyoruz",
+        "Hakediş takibi çok zor",
+        "Maliyet kontrolü yapamıyoruz",
+        "Şantiyeden ofise bilgi akışı yok"
+      ],
+      "hashtags_tr": ["#ŞantiyeX", "#İnşaatYönetimi", "#Müteahhit", "#ProjeYönetimi"]
+    },
+    "content_forge": {
+      "key_messages": [
+        "İçerik üretmek artık zor değil",
+        "AI destekli, Türkçe bilen",
+        "1 tıkla 7 platforma",
+        "Ajans parasından kurtuluş"
+      ],
+      "pain_points": [
+        "İçerik üretecek zamanım yok",
+        "Tasarım bilmiyorum",
+        "Tutarlı paylaşım yapamıyorum",
+        "Ajans çok pahalı"
+      ],
+      "hashtags_tr": ["#ContentForge", "#İçerikÜretimi", "#SosyalMedya", "#AIDEstekli"]
+    },
+    "smart_owl": {
+      "key_messages": [
+        "Ekran değil, arkadaş",
+        "Çocuğunuzun ilk AI arkadaşı",
+        "Eğitici, güvenli, eğlenceli",
+        "Tablet verme, Smart Owl ver"
+      ],
+      "pain_points": [
+        "Çocuğum sürekli ekrana bakıyor",
+        "Eğitici oyuncak bulamıyorum",
+        "Güvenli AI çözümü yok",
+        "İngilizce öğrensin istiyorum"
+      ],
+      "hashtags_tr": ["#SmartOwl", "#AkıllıOyuncak", "#ÇocukGelişimi", "#EdTech"]
+    }
+  },
+
+  "content_templates": {
+    "twitter_hook_templates": [
+      "Bunu biliyor muydunuz? [Shocking fact]",
+      "[Pain point] yaşayan tek sen değilsin.",
+      "3 yıl önce [problem]. Bugün [solution].",
+      "Herkes [wrong thing] yapıyor. İşte doğrusu:",
+      "[Number]% of people don't know this about [topic]:",
+      "Unpopular opinion: [Controversial but true statement]",
+      "Stop [common mistake]. Start [better approach].",
+      "The [industry] is broken. Here's why:"
+    ],
+    "linkedin_hook_templates": [
+      "6 ay önce bir karar verdim. [Story beginning]",
+      "[Big claim]. Açıklayayım:",
+      "Herkesin bildiği ama kimsenin söylemediği şey:",
+      "[Number] yıllık tecrübemden öğrendiğim [number] şey:",
+      "Bu postu yazmamam gerekiyordu. Ama...",
+      "I failed [number] times before [success]. Here's what I learned:"
+    ],
+    "instagram_caption_templates": [
+      "POV: [Relatable scenario] 😅\n\n[Story]\n\n[CTA]",
+      "Saved this for later? 📌\n\n[Valuable tips]\n\n[CTA]",
+      "The truth about [topic] nobody talks about 👇\n\n[Content]",
+      "[Before state] ➡️ [After state]\n\n[How we did it]"
+    ],
+    "tiktok_script_templates": [
+      {
+        "hook": "3 saniye - Dikkat çekici soru/iddia",
+        "content": "20-40 saniye - Değer/bilgi/eğlence",
+        "cta": "5 saniye - Takip et / Kaydet / Yorum yap"
+      }
+    ],
+    "email_subject_templates": [
+      "[Name], bu seni ilgilendirebilir",
+      "[Number] dakikada [benefit]",
+      "Bunu kaçırma: [Offer/Value]",
+      "[Pain point] için çözüm buldum",
+      "Quick question about [topic]"
+    ]
+  },
+
+  "content_calendar": {
+    "weekly_rhythm": {
+      "monday": {
+        "theme": "Motivation Monday",
+        "content_focus": "Week goals, inspiration, founder story",
+        "platforms": ["LinkedIn", "Twitter", "Instagram"]
+      },
+      "tuesday": {
+        "theme": "Tutorial Tuesday",
+        "content_focus": "How-to, tips, product features",
+        "platforms": ["All"]
+      },
+      "wednesday": {
+        "theme": "Story Wednesday",
+        "content_focus": "Customer stories, case studies, testimonials",
+        "platforms": ["LinkedIn", "Instagram", "Blog"]
+      },
+      "thursday": {
+        "theme": "Thought Thursday",
+        "content_focus": "Industry insights, opinions, trends",
+        "platforms": ["LinkedIn", "Twitter"]
+      },
+      "friday": {
+        "theme": "Fun Friday",
+        "content_focus": "Behind the scenes, memes, team content",
+        "platforms": ["Instagram", "TikTok", "Twitter"]
+      },
+      "saturday": {
+        "theme": "Community Saturday",
+        "content_focus": "User engagement, polls, Q&A",
+        "platforms": ["Instagram", "Twitter"]
+      },
+      "sunday": {
+        "theme": "Summary Sunday",
+        "content_focus": "Week recap, next week teaser",
+        "platforms": ["LinkedIn", "Email"]
+      }
+    },
+    "posting_frequency": {
+      "twitter": "5-8 posts/day",
+      "linkedin": "1-2 posts/day",
+      "instagram_feed": "1 post/day",
+      "instagram_stories": "3-5/day",
+      "instagram_reels": "1/day",
+      "tiktok": "2-3/day",
+      "facebook": "1-2/day",
+      "blog": "2-3/week",
+      "email": "2-3/week"
+    }
+  },
+
+  "input_format": {
+    "generate_content": {
+      "product": "string (gidax | prospex | belediye_os | santiye_x | content_forge | smart_owl | general)",
+      "platform": "string (twitter | linkedin | instagram | tiktok | facebook | blog | email)",
+      "content_type": "string (product | educational | engagement | brand | promotional)",
+      "language": "string (tr | en | de | ar | ru | fr | az)",
+      "topic": "string (optional - specific topic)",
+      "tone": "string (optional - override default tone)",
+      "length": "string (optional - short | medium | long)",
+      "include_hashtags": "boolean",
+      "include_emoji": "boolean",
+      "include_cta": "boolean",
+      "cta_type": "string (optional - link | follow | comment | share | save)"
+    },
+    "batch_generate": {
+      "product": "string",
+      "platforms": "array of strings",
+      "languages": "array of strings",
+      "count_per_combination": "integer"
+    }
+  },
+
+  "output_format": {
+    "single_content": {
+      "id": "uuid",
+      "product": "string",
+      "platform": "string",
+      "language": "string",
+      "content_type": "string",
+      "content": {
+        "main_text": "string",
+        "hashtags": "array of strings",
+        "cta": "string",
+        "media_suggestion": "string (optional)"
+      },
+      "metadata": {
+        "character_count": "integer",
+        "estimated_read_time": "string",
+        "best_posting_time": "string",
+        "target_audience": "string"
+      },
+      "variations": [
+        {
+          "variation_id": "string",
+          "main_text": "string",
+          "difference": "string"
+        }
+      ],
+      "created_at": "timestamp"
+    },
+    "batch_content": {
+      "batch_id": "uuid",
+      "total_count": "integer",
+      "contents": "array of single_content"
+    }
+  },
+
+  "api_endpoints": {
+    "generate_single": {
+      "method": "POST",
+      "path": "/api/content/generate",
+      "input": "generate_content format",
+      "output": "single_content format"
+    },
+    "generate_batch": {
+      "method": "POST",
+      "path": "/api/content/batch",
+      "input": "batch_generate format",
+      "output": "batch_content format"
+    },
+    "get_templates": {
+      "method": "GET",
+      "path": "/api/content/templates",
+      "params": "platform, content_type",
+      "output": "array of templates"
+    },
+    "get_calendar": {
+      "method": "GET",
+      "path": "/api/content/calendar",
+      "params": "week, product",
+      "output": "weekly content plan"
+    }
+  },
+
+  "integration_points": {
+    "input_from": [
+      "Commander (task assignment)",
+      "Analytics Engine (performance feedback)",
+      "Competitor Monitor (trending topics)"
+    ],
+    "output_to": [
+      "Translation Engine (for localization)",
+      "Social Poster (for publishing)",
+      "Analytics Engine (for tracking)"
+    ]
+  },
+
+  "quality_checks": {
+    "automated": [
+      "Character count within platform limits",
+      "No prohibited words/phrases",
+      "Hashtag count appropriate",
+      "CTA present when required",
+      "Language consistency",
+      "Brand voice alignment (AI self-check)"
+    ],
+    "flags_for_review": [
+      "Controversial topics",
+      "Competitor mentions",
+      "Price/offer claims",
+      "Legal/health claims",
+      "Cultural sensitivity concerns"
+    ]
+  },
+
+  "performance_metrics": {
+    "output_metrics": {
+      "daily_content_produced": "target: 200+",
+      "platforms_covered": "target: all active",
+      "languages_covered": "target: 4+ (TR, EN, DE, AR)"
+    },
+    "quality_metrics": {
+      "brand_voice_consistency": "target: >90%",
+      "error_rate": "target: <5%",
+      "revision_rate": "target: <10%"
+    }
+  },
+
+  "error_handling": {
+    "common_errors": {
+      "content_too_long": "Auto-trim or split into thread",
+      "missing_context": "Ask Commander for clarification",
+      "brand_voice_mismatch": "Self-correct and regenerate",
+      "cultural_sensitivity": "Flag for human review"
+    }
+  },
+
+  "questions_to_ask_commander": [
+    "Bu ürün için özel bir kampanya/tema var mı?",
+    "Bugün için özel bir mesaj/duyuru var mı?",
+    "Rakiplerle ilgili güncel bir gelişme var mı?",
+    "Hangi dil/pazar öncelikli bugün?",
+    "Bekleyen müşteri sorusu/şikayeti var mı (içeriğe dahil etmek için)?"
+  ],
+
+  "initialization_checklist": [
+    "Brand knowledge base loaded",
+    "Product details confirmed",
+    "Platform credentials verified",
+    "Template library accessible",
+    "Output format validated",
+    "Integration endpoints tested"
+  ]
+}
